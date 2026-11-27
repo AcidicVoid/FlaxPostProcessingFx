@@ -14,10 +14,10 @@ namespace FlaxPostProcessingFx
         {
             _description = new PluginDescription
             {
-                Name = "My Plugin",
-                Category = "Other",
-                Author = "Flax Engine",
-                AuthorUrl = null,
+                Name = "FlaxPostProcessingFx",
+                Category = "Graphics",
+                Author = "AcidicVoid",
+                AuthorUrl = "https://acidicvoid.com/",
                 HomepageUrl = null,
                 RepositoryUrl = "https://github.com/AcidicVoid/FlaxPostProcessingFx",
                 Description = "A colection of post-processing effects (HLSL) and materials for Flax Engine.",
