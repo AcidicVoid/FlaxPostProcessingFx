@@ -1,0 +1,11 @@
+{
+	"ID": "e79a80960ea97f6708f84c56c2ce21fa",
+	"TypeName": "FlaxEditor.Content.Settings.GameSettings",
+	"EngineBuild": 6167,
+	"Data": {
+	"ProductName": "FlaxPostProcessingFx",
+	"CompanyName": "AcidicVoid",
+	"Version": "1.0",
+	"FirstScene": "00000000000000000000000000000000"
+}
+}

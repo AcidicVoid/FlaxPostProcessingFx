@@ -1,0 +1,14 @@
+{
+	"Name": "Example Plugin",
+	"Version": "1.0",
+	"Company": "",
+	"Copyright": "",
+	"GameTarget": "FlaxPostProcessingFxTarget",
+	"EditorTarget": "FlaxPostProcessingFxEditorTarget",
+	"References": [
+		{
+			"Name": "$(EnginePath)/Flax.flaxproj"
+		}
+	],
+	"MinEngineVersion": "1.13"
+}
