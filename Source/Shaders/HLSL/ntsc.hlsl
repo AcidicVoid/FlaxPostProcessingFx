@@ -88,12 +88,12 @@ static const float PPFX_NTSC_WI[PPFX_NTSC_TAPS] =
 // uv:            screen UV
 // activeSamples: signal samples per active line (768 = 4fsc NTSC). Lower = coarser chroma and wider artifacts
 // lineCount:     scanlines used for the carrier phase pattern (e.g. 240)
-// frame:         frame counter, or time * rate (e.g. Time * 60). Truncated to int internally, so no floor() needed.
+// time:          use time * rate (e.g. Time * 60). Truncated to int internally, so no floor() needed.
 //                Drives dot crawl through PPFX_NTSC_FRAME_STEP
 // artifacting:   chroma leaking into luma (dot crawl, artifact colour stripes). 1 = physical, 0 = none
 // fringing:      luma leaking into chroma (rainbow fringes on fine luma detail). 1 = physical, 0 = none
 // saturation:    chroma gain after decoding
-float3 PPFX_Ntsc(Texture2D tex, SamplerState samp, float2 uv, float activeSamples, float lineCount, float frame,
+float3 PPFX_Ntsc(Texture2D tex, SamplerState samp, float2 uv, float activeSamples, float lineCount, float time,
                  float artifacting, float fringing, float saturation)
 {
     float invSamples = 1.0 / activeSamples;
@@ -101,7 +101,7 @@ float3 PPFX_Ntsc(Texture2D tex, SamplerState samp, float2 uv, float activeSample
     float scanline = floor(uv.y * lineCount);
 
     // Carrier phase of the leftmost tap in quarter cycles (& 3 is a correct modulo for negative ints too)
-    int p = ((int)n0 - PPFX_NTSC_RADIUS + (int)scanline * PPFX_NTSC_LINE_STEP + (int)frame * PPFX_NTSC_FRAME_STEP) & 3;
+    int p = ((int)n0 - PPFX_NTSC_RADIUS + (int)scanline * PPFX_NTSC_LINE_STEP + (int)time * PPFX_NTSC_FRAME_STEP) & 3;
     float pf = (float)p;
     // (cos, sin) of p * 90 degrees: p = 0 -> (1, 0), 1 -> (0, 1), 2 -> (-1, 0), 3 -> (0, -1)
     float2 cs = (p & 1) ? float2(0.0, 2.0 - pf) : float2(1.0 - pf, 0.0);
