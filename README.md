@@ -1,3 +1,2 @@
-# Example Plugin for Flax
-
-Example plugin project for Flax Engine. To learn more see the related documentation [here](https://docs.flaxengine.com/manual/scripting/plugins/index.html).
+# Flax Post-Processing FX
+A collection of post-processing effects (HLSL) and materials for Flax Engine
